@@ -63,15 +63,15 @@ def parse_args() -> argparse.Namespace:
         "--include_empty",
         dest="exclude_empty",
         action="store_false",
-        help="Include entries whose exported patch is empty (the default).",
+        help="Include entries whose exported patch is empty.",
     )
     empty_group.add_argument(
         "--exclude_empty",
         dest="exclude_empty",
         action="store_true",
-        help="Exclude entries whose exported patch is empty (they are included by default).",
+        help="Exclude entries whose exported patch is empty (the default).",
     )
-    parser.set_defaults(exclude_empty=False)
+    parser.set_defaults(exclude_empty=True)
     return parser.parse_args()
 
 

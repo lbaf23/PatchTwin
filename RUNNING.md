@@ -306,7 +306,7 @@ When investigating a failed instance, first inspect `result.json`, `run.log`, an
 
 ## Official Evaluation Predictions
 
-`make_preds.py` converts run results into the official `preds.json` format used by SWE-bench and SWT-Bench. SWE exports `code_patch` by default, while SWT exports `test_patch`.
+`make_preds.py` converts run results into the official `preds.json` format used by SWE-bench and SWT-Bench. SWE exports `code_patch` by default, while SWT exports `test_patch`. Entries whose exported patch is empty are skipped by default; pass `--include_empty` to keep them.
 
 Generate SWE-bench predictions:
 
