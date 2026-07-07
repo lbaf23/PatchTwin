@@ -71,7 +71,7 @@ Prepare the model endpoint and credentials:
 ```bash
 base_url="https://your-api-endpoint/v1"
 api_key="your-api-key"
-model_name="openai/qwen3-coder-480b-a35b-instruct"
+model_name="openai/gpt-5-mini"
 ```
 
 For manual commands, export the same values as environment variables:
@@ -86,7 +86,7 @@ export API_KEY="your-api-key"
 Agent settings are stored in:
 
 ```text
-config/config_qwen3-coder-480b-a35b-instruct.json
+config/config_gpt-5-mini.json
 ```
 
 This file controls the maximum step count, maximum Guard calls, temperature, maximum output tokens, and other model parameters.
@@ -97,9 +97,9 @@ Start with a small smoke test:
 
 ```bash
 python run_agent.py \
-  --run_name qwen-smoke-test \
-  --config config/config_qwen3-coder-480b-a35b-instruct.json \
-  --model_name openai/qwen3-coder-480b-a35b-instruct \
+  --run_name gpt-5-mini-smoke-test \
+  --config config/config_gpt-5-mini.json \
+  --model_name openai/gpt-5-mini \
   --base_url "$BASE_URL" \
   --api_key "$API_KEY" \
   --max_workers 1 \
@@ -109,12 +109,12 @@ python run_agent.py \
 ### PatchTwin run
 
 ```bash
-PATCHTWIN_RUN_NAME="qwen3-coder-480b-a35b-instruct"
+PATCHTWIN_RUN_NAME="gpt-5-mini"
 
 python run_agent.py \
   --run_name "$PATCHTWIN_RUN_NAME" \
-  --config config/config_qwen3-coder-480b-a35b-instruct.json \
-  --model_name openai/qwen3-coder-480b-a35b-instruct \
+  --config config/config_gpt-5-mini.json \
+  --model_name openai/gpt-5-mini \
   --base_url "$BASE_URL" \
   --api_key "$API_KEY" \
   --max_workers 20
@@ -123,21 +123,21 @@ python run_agent.py \
 Results are written to:
 
 ```text
-results_qwen3-coder-480b-a35b-instruct/
+results_gpt-5-mini/
 ```
 
-### PatchTwin + Guard run
+### PatchTwin+Guard run
 
 A Guard run requires completed PatchTwin results:
 
 ```bash
-PATCHTWIN_RUN_NAME="qwen3-coder-480b-a35b-instruct"
+PATCHTWIN_RUN_NAME="gpt-5-mini"
 GUARD_RUN_NAME="${PATCHTWIN_RUN_NAME}__guard"
 
 python run_agent.py \
   --run_name "$GUARD_RUN_NAME" \
-  --config config/config_qwen3-coder-480b-a35b-instruct.json \
-  --model_name openai/qwen3-coder-480b-a35b-instruct \
+  --config config/config_gpt-5-mini.json \
+  --model_name openai/gpt-5-mini \
   --base_url "$BASE_URL" \
   --api_key "$API_KEY" \
   --enable_guard \
@@ -177,7 +177,7 @@ If a run is interrupted, reuse the same `--run_name` and add:
 The following examples evaluate a PatchTwin + Guard run:
 
 ```bash
-RUN_NAME="qwen3-coder-480b-a35b-instruct__guard"
+RUN_NAME="gpt-5-mini__guard"
 ```
 
 ### 1. Evaluate code patches
@@ -245,7 +245,7 @@ python evaluate_traj.py --run_name "$RUN_NAME" --max_workers 20 --overwrite
 ### Decision statistics
 
 ```bash
-RESULT_DIR="results_qwen3-coder-480b-a35b-instruct__guard"
+RESULT_DIR="results_gpt-5-mini__guard"
 TOTAL_INSTANCES="$(wc -l < data/dataset.jsonl | tr -d ' ')"
 
 python stats_decision.py \
@@ -312,7 +312,7 @@ Generate SWE-bench predictions:
 
 ```bash
 python make_preds.py \
-  --run_name qwen3-coder-480b-a35b-instruct__guard \
+  --run_name gpt-5-mini__guard \
   --benchmark swe
 ```
 
@@ -332,7 +332,7 @@ Then export predictions:
 
 ```bash
 python make_preds.py \
-  --run_name qwen3-coder-480b-a35b-instruct__guard \
+  --run_name gpt-5-mini__guard \
   --benchmark swt \
   --dataset data/dataset_swe_swt.jsonl
 ```
