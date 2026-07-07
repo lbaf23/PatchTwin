@@ -1,4 +1,9 @@
-# PatchTwin
+<div align="center">
+  <h1>
+    <img src="images/logo.png" alt="PatchTwin logo" width="64" align="center">
+    PatchTwin
+  </h1>
+</div>
 
 PatchTwin is an agent framework for SWE-bench / SWT-Bench-style tasks. It models bug fixing as the joint generation of a pair of twin patches:
 
