@@ -5,7 +5,7 @@ PatchTwin is an agent framework for SWE-bench / SWT-Bench-style tasks. It models
 - `code_patch`: a minimal code fix for the issue.
 - `test_patch`: a new reproduction test patch that demonstrates the issue and validates the fix.
 
-The project supports two execution modes: **PatchTwin**, where the core agent generates the twin patches on its own, and **PatchTwin + Guard**, where Guard adds post-test review and corrective feedback. This setup is designed to study how a coding agent coordinates, misaligns, and recovers across the two goals of fixing code and writing reproduction tests.
+The project supports two execution modes: **PatchTwin**, where the core agent generates the twin patches on its own, and **PatchTwin+Guard**, where Guard adds post-test review and corrective feedback. This setup is designed to study how a coding agent coordinates, misaligns, and recovers across the two goals of fixing code and writing reproduction tests.
 
 Environment setup, model configuration, execution commands, evaluation commands, and output formats are documented separately in [RUNNING.md](RUNNING.md).
 
@@ -13,15 +13,7 @@ Environment setup, model configuration, execution commands, evaluation commands,
 
 Standard SWE-bench evaluation focuses on whether the final code patch passes the official tests. PatchTwin treats reproduction testing as a first-class objective as well. This makes it possible to study whether the agent actually understands the issue, rather than only producing a code-side patch that happens to pass.
 
-A complete experiment usually follows this workflow:
-
-```text
-PatchTwin run -> Guard checks after test runs -> Evaluate code patches
-              -> Evaluate test patches -> Evaluate code/test agreement
-              -> Print decision statistics
-```
-
-PatchTwin is implemented by `agents/RepoAgent`, which handles repository exploration, code editing, reproduction test creation, and test execution. In PatchTwin + Guard, Guard is invoked after test execution to review the current reproduction test and fix. If Guard rejects the current state, it returns feedback that the agent uses in the next edit.
+PatchTwin is implemented by `agents/RepoAgent`, which handles repository exploration, code editing, reproduction test creation, and test execution. In PatchTwin+Guard, Guard is invoked after test execution to review the current reproduction test and fix. If Guard rejects the current state, it returns feedback that the agent uses in the next edit.
 
 ## Design Highlights
 
@@ -36,7 +28,7 @@ This design lets the system distinguish several important outcomes:
 - The code and test pass together, but both drift away from the original issue.
 - Both code and test are correct and form a reliable validation loop.
 
-### 2. PatchTwin + Guard as Process-Level Review
+### 2. PatchTwin+Guard as Process-Level Review
 
 Guard does not only score the final result. It is invoked after test runs and mainly checks two questions:
 
@@ -64,13 +56,7 @@ This design provides:
 - Auditability: every tool call is written to `actions/` for later trajectory analysis.
 - Control: exact replacement, single-test-file limits, and test-run classification reduce unrelated changes.
 
-### 5. Recoverable and Auditable Runs
-
-PatchTwin continuously saves message history, action logs, the current code patch, the current test patch, and pending Guard state. Interrupted runs can continue from the latest safe boundary with `--load_messages`.
-
-The saved artifacts make each run auditable: later analysis can inspect the exact tool calls, test results, Guard checks, feedback, and patch states that led to the final prediction.
-
-### 6. Dual Evaluation View
+### 5. Dual Evaluation View
 
 The project separates final evaluation into three views:
 
@@ -79,16 +65,6 @@ The project separates final evaluation into three views:
 - Code/test agreement evaluation: applies the agent's final code patch and test patch together and checks whether they agree.
 
 Agreement evaluation is especially useful for detecting false agreement: the code and test may pass together even when one or both are not aligned with the original issue.
-
-### 7. Decision Statistics and Failure Analysis
-
-`stats_decision.py` uses action trajectories, code evaluation, test evaluation, and agreement evaluation to analyze the agent's choices in different intermediate states, such as exploring, editing code only, editing tests only, editing both, or finishing.
-
-These statistics can answer questions such as:
-
-- When the test already reproduces the issue but the code is not fixed, does the agent choose to edit code?
-- Does Guard reduce lost-success or wrong-agreement rates?
-- When the agent fails, is the failure on the code side, the test side, or a false agreement between both?
 
 ## Repository Structure
 
@@ -112,7 +88,6 @@ utils/
   litellm_api.py      OpenAI-compatible model API wrapper
 
 evaluate_*.py        Code patch, test patch, and agreement evaluation
-stats_decision.py    Trajectory decision statistics
 run_agent.py         PatchTwin / PatchTwin + Guard execution entry point
 ```
 
@@ -130,4 +105,3 @@ PatchTwin is useful for:
 - Running and configuration: [RUNNING.md](RUNNING.md)
 - Model configuration examples: [config/](config/)
 - Main execution entry point: [run_agent.py](run_agent.py)
-- Result statistics entry point: [stats_decision.py](stats_decision.py)
