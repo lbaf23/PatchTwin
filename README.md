@@ -1,6 +1,6 @@
 <div align="center">
-  <h1>
-    <img src="images/logo.png" alt="PatchTwin logo" width="56" align="center" style="margin-right: 12px;">
+  <h1 style="font-size: 48px;">
+    <img src="images/logo.png" alt="PatchTwin logo" width="72" align="center" style="margin-right: 12px;">
     PatchTwin
   </h1>
 </div>
@@ -110,3 +110,7 @@ PatchTwin is useful for:
 - Running and configuration: [RUNNING.md](RUNNING.md)
 - Model configuration examples: [config/](config/)
 - Main execution entry point: [run_agent.py](run_agent.py)
+
+## Acknowledgements
+
+PatchTwin builds on ideas and tooling from the broader agentic software engineering ecosystem. We thank the [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) and [aorwall/moatless-tools](https://github.com/aorwall/moatless-tools/) projects for their open-source contributions.
