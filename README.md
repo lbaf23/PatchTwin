@@ -1,6 +1,6 @@
 <div align="center">
   <h1>
-    <img src="images/logo.png" alt="PatchTwin logo" width="64" align="center">
+    <img src="images/logo.png" alt="PatchTwin logo" width="56" align="center" style="margin-right: 12px;">
     PatchTwin
   </h1>
 </div>
