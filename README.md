@@ -14,6 +14,8 @@ The project supports two execution modes: **PatchTwin**, where the core agent ge
 
 Environment setup, model configuration, execution commands, evaluation commands, and output formats are documented separately in [RUNNING.md](RUNNING.md).
 
+> **Note:** We use SWE-bench Docker images for all runs. As a result, SWT-Bench evaluation results may differ slightly from those obtained using the official SWT-Bench images.
+
 ## Project Positioning
 
 Standard SWE-bench evaluation focuses on whether the final code patch passes the official tests. PatchTwin treats reproduction testing as a first-class objective as well. This makes it possible to study whether the agent actually understands the issue, rather than only producing a code-side patch that happens to pass.
