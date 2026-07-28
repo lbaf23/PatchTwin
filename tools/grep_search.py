@@ -339,8 +339,8 @@ Other:
                     "type": "string",
                     "description": (
                         "The literal string or final ripgrep regular expression to search for. "
-                        "Set `use_regex=false` for exact text search. "
-                        "Set `use_regex=true` only when regex matching is required. "
+                        "Set `match_mode=literal` for exact text search. "
+                        "Set `match_mode=regex` only when regex matching is required. "
                         "When regex is enabled, provide the final pattern seen by ripgrep, not a host-language escaped representation. "
                         "For exact text containing punctuation such as `(` or `.`, prefer literal search."
                     )
